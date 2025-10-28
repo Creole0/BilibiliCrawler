@@ -1,1 +1,1 @@
-from .mylogger import (crawlerlog, biliuserlog, bilivideolog, storagelog)
+from .mylogger import (crawlerlog, biliuserlog, bilivideolog, storagelog, dynamiclog)
