@@ -14,6 +14,7 @@ log_path = os.path.join(log_dir, 'crawler.log')
 log_path_user = os.path.join(log_dir, 'biliuser.log')
 log_path_video = os.path.join(log_dir, 'bilivideo.log')
 log_path_db = os.path.join(log_dir, 'db.log')
+log_path_dynamic = os.path.join(log_dir, 'dynamic.log')
 # 使用fileConfig
 #logging.config.fileConfig(conf_name)
 
@@ -72,6 +73,15 @@ myconfig_dict = {
             'formatter': 'detail',
             'encoding': 'utf-8',
         },
+        'file_dynamic': {
+            'class': 'logging.handlers.RotatingFileHandler',
+            'maxBytes': 1024 * 1024 * 5,
+            'backupCount': 10,
+            'filename': log_path_dynamic,
+            'level': 'INFO',
+            'formatter': 'detail',
+            'encoding': 'utf-8',
+        },
     },
     'loggers': {
         'crawler': {
@@ -89,6 +99,10 @@ myconfig_dict = {
         'storage': {
             'handlers': ['file_db'],
             'level': 'INFO',
+        },
+        'dynamic': {
+            'handlers': ['file_dynamic'],
+            'level': 'INFO',
         }
     }
 }
@@ -100,4 +114,5 @@ biliuserlog = logging.getLogger('user')
 bilivideolog = logging.getLogger('video')
 #other = logging.getLogger('root')
 storagelog = logging.getLogger('storage')
+dynamiclog = logging.getLogger('dynamic')
 

@@ -101,6 +101,8 @@ python initial.py db # db模式，file模式请将db换成file
 python crawl_user.py db 1 10000 # crawl_user 抓取用户数据，db 保存在数据库中， 1 10000为抓取起止id
 python crawl_video_ajax.py db 1 100 # crawl_video_ajax 抓取视频ajax信息保存到数据库中,
 python crawl_user_video.py db 1 10000 #同时抓取user 和videoinfo
+python crawl_dynamic.py file 2 3  # crawl_dynamic 抓取UP主动态，file模式保存到data目录下的动态文件
+# 如需保存至数据库请将模式切换为db，例如 python crawl_dynamic.py db 2 3
 # 示例为uid从1到100的user如果有投稿视频则抓取其投稿视频的信息，
 # 若想通过视频id逐个抓取请运行python crawl_video_by_aid.py db 1 1000
 ```
@@ -115,6 +117,7 @@ python crawl_user_video.py db 1 10000 #同时抓取user 和videoinfo
 
 爬取日志在logs目录\
 user, video分别为用户和视频的爬取日志\
+dynamic为动态抓取日志\
 storage为数据库日志
 如需更换log格式，请修改logger模块
 

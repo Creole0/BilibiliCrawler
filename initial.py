@@ -4,7 +4,7 @@
 """
 import os
 import sys
-from db import Base, eng
+from db import Base, eng, BiliDynamic
 from config import BASE_DIR
 
 if __name__ == '__main__':
@@ -19,7 +19,7 @@ if __name__ == '__main__':
             print('file mode done!')
     elif mode == 'db':
         Base.metadata.drop_all(eng)  # 删除表
-        Base.metadata.create_all(eng)  # 建立表
+        Base.metadata.create_all(eng)  # 建立表（包含动态数据表）
         print("db mode done!")
     else:
         print("wrong mode, run by use arg db or file!")

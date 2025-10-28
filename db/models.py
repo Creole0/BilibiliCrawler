@@ -125,3 +125,23 @@ class BiliVideoAjaxInfo(Base):
 
     def __repr__(self):
         return "<BiliVideoAjax(aid=%s,mid=%s)>" % (self.aid, self.mid)
+
+
+class BiliDynamic(Base):
+    """Bili Dynamic Info"""
+
+    __tablename__ = 'bilidynamic'
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    dynamic_id = Column(String(32), unique=True)
+    uid = Column(String(20))
+    dynamic_type = Column(String(20))
+    publish_time = Column(Integer, default=0)
+    content = Column(Text, default='')
+    like = Column(Integer, default=0)
+    reply = Column(Integer, default=0)
+    forward = Column(Integer, default=0)
+    play = Column(Integer, default=0)
+
+    def __repr__(self):
+        return "<BiliDynamic(dynamic_id=%s, uid=%s)>" % (self.dynamic_id, self.uid)
